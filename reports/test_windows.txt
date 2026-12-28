@@ -1,0 +1,29 @@
+Environment: Windows 11, MinGW-w64 g++ 13.2.0, -O2, 8 hardware threads
+Command: build/minilsm_tests.exe
+[  PASSED  ] crc32_known_vectors
+[  PASSED  ] fixed_encoding_roundtrip
+[  PASSED  ] hash64_deterministic
+[  PASSED  ] bloom_no_false_negative
+[  PASSED  ] bloom_serialize_parse
+[  PASSED  ] skiplist_order_and_seek
+[  PASSED  ] memtable_versions_tombstone
+[  PASSED  ] wal_append_recover
+[  PASSED  ] wal_corrupt_tail
+[  PASSED  ] wal_crc_mismatch
+[  PASSED  ] sstable_write_open_lookup
+[  PASSED  ] sstable_foreach_sorted
+[  PASSED  ] db_basic_crud
+[  PASSED  ] db_empty_and_flush
+[  PASSED  ] db_wal_recovery
+[  PASSED  ] db_wal_torn_tail
+[  PASSED  ] db_auto_flush_sst
+[  PASSED  ] db_compaction_merges
+[  PASSED  ] db_background_compaction
+[  PASSED  ] db_binary_keys
+[  PASSED  ] db_random_model
+[  PASSED  ] db_concurrent_rw
+[  PASSED  ] db_reopen_sst_wal
+================================================
+23 tests, 28217 checks, 0 failed test(s), 0 failed check(s)
+[  ALL TESTS PASSED  ]
+

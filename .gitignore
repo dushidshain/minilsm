@@ -1,0 +1,11 @@
+build/
+build_*/
+minilsm_data/
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+__pycache__/
+.vscode/
+.idea/

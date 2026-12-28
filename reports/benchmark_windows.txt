@@ -1,0 +1,13 @@
+Environment: Windows 11, MinGW-w64 g++ 13.2.0, -O2, 8 hardware threads
+Command: build/minilsm.exe bench
+MiniLSM Benchmark (C++17)
+===============================================================
+N=30000  value_size=128B  write_buffer_size=256KB  compaction=manual
+Put (sequential)       : 30000 ops | 905.08 ms | 33146 ops/s
+Get (random hit)       : 30000 ops | 51.19 ms | 586041 ops/s | avg 1.6 us | p50 2.0 us | p99 3.0 us
+Overwrite (random)     : 15000 ops | 361.12 ms | 41537 ops/s
+Get (after overwrite)  : 30000 ops | 76.83 ms | 390457 ops/s
+Compaction (full merge): 144.90 ms | SST 37 -> 1 | compactions=1
+Reopen (manifest + sst): 8.52 ms | recovered_wal=896 | sst=1 | disk=4957267 bytes
+Result                 : ALL CHECKS PASSED
+
