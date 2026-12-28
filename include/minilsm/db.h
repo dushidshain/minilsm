@@ -85,7 +85,6 @@ class DB {
   mutable std::shared_mutex mu_;
   std::condition_variable_any compact_cv_;
   bool bg_stop_ = false;
-  bool compact_requested_ = false;
   bool closed_ = false;
   std::thread bg_thread_;
 

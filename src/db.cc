@@ -299,6 +299,8 @@ Status DB::FlushMemTableLocked() {
   files_ = std::move(new_files);
   mem_ = std::make_unique<MemTable>();
   flushes_.fetch_add(1);
+  // Wake the background worker so it re-checks the compaction trigger.
+  compact_cv_.notify_all();
   return Status::OK();
 }
 
@@ -380,13 +382,12 @@ void DB::BGThread() {
   for (;;) {
     std::unique_lock<std::shared_mutex> lock(mu_);
     compact_cv_.wait(lock, [this] {
-      return bg_stop_ || compact_requested_ ||
+      return bg_stop_ ||
              (options_.enable_background_compaction && !closed_ &&
               files_.size() >=
                   static_cast<size_t>(options_.level0_compaction_trigger));
     });
     if (bg_stop_) break;
-    compact_requested_ = false;
     if (!closed_ && files_.size() >= 2) {
       Status s = CompactLocked();
       if (!s.ok() && !bg_stop_) {
